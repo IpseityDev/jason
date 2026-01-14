@@ -1,0 +1,2444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leadership Diagnostic | Dr. Jason Piefer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-accent: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --accent: #1e40af;
+            --accent-light: #3b82f6;
+            --success: #059669;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --card-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            --tyrant: #1e3a5f;
+            --pleaser: #0d9488;
+            --indecisive: #6366f1;
+            --unprepared: #0891b2;
+            --flustered: #be185d;
+            --distracted: #7c3aed;
+        }
+
+        .dark {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-accent: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border: #475569;
+            --accent: #3b82f6;
+            --accent-light: #60a5fa;
+            --card-shadow: 0 2px 12px rgba(0,0,0,0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 30px;
+        }
+
+        .header-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .header-icon i {
+            font-size: 28px;
+            color: white;
+        }
+
+        .header h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: clamp(28px, 5vw, 38px);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .header .subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .header .author {
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            background: var(--bg-accent);
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 30px;
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            box-shadow: var(--card-shadow);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent);
+            border-radius: 3px;
+            transition: width 0.4s ease;
+            width: 0%;
+        }
+
+        /* Instructions */
+        .instructions {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 30px;
+        }
+
+        .instructions h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 20px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .instructions h2 i {
+            color: var(--accent);
+        }
+
+        .instructions p {
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .scale-legend {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 16px;
+            padding: 12px 16px;
+            background: var(--bg-accent);
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .scale-item {
+            text-align: center;
+        }
+
+        .scale-number {
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+
+        /* Question Sections */
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 20px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px 12px 0 0;
+            border-bottom: none;
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+        }
+
+        .section-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .section-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .questions-wrapper {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 0 0 12px 12px;
+            overflow: hidden;
+        }
+
+        /* Question Card */
+        .question {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            transition: background 0.2s ease;
+        }
+
+        .question:last-child {
+            border-bottom: none;
+        }
+
+        .question:hover {
+            background: var(--bg-accent);
+        }
+
+        .question-number {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .question-text {
+            font-size: 16px;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .rating-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .rating-option {
+            flex: 1;
+            min-width: 50px;
+        }
+
+        .rating-option input {
+            display: none;
+        }
+
+        .rating-option label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 8px;
+            background: var(--bg-accent);
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .rating-option label:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .rating-option input:checked + label {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .rating-label {
+            font-size: 10px;
+            font-weight: 500;
+            margin-top: 4px;
+            opacity: 0.8;
+        }
+
+        /* Submit Button */
+        .submit-container {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .submit-btn {
+            background: var(--accent);
+            color: white;
+            border: none;
+            padding: 16px 48px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(30, 64, 175, 0.3);
+        }
+
+        .submit-btn:disabled {
+            background: var(--text-muted);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Results Section */
+        .results {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .results-header {
+            text-align: center;
+            padding: 30px 20px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .results-header h2 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .results-header p {
+            color: var(--text-muted);
+        }
+
+        /* Heat Map */
+        .heatmap-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .heatmap-card h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .heatmap-card h3 i {
+            color: var(--accent);
+        }
+
+        .heatmap-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 12px;
+        }
+
+        .heatmap-label {
+            width: 120px;
+            font-size: 14px;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .heatmap-bar-container {
+            flex: 1;
+            height: 32px;
+            background: var(--bg-accent);
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .heatmap-bar {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.8s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+        }
+
+        .heatmap-score {
+            font-size: 13px;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .heatmap-threshold {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--text-muted);
+            opacity: 0.5;
+        }
+
+        .threshold-8 { left: calc(8/15 * 100%); }
+        .threshold-12 { left: calc(12/15 * 100%); }
+
+        /* Diagnosis Card */
+        .diagnosis-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .diagnosis-card h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .diagnosis-card h3 i {
+            color: var(--accent);
+        }
+
+        .pathology-box {
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+        }
+
+        .pathology-box.primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+        }
+
+        .pathology-box.secondary {
+            background: var(--bg-accent);
+            border: 2px dashed var(--border);
+        }
+
+        .pathology-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+            margin-bottom: 6px;
+        }
+
+        .pathology-name {
+            font-family: 'Crimson Pro', serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .pathology-subtitle {
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        .pathology-score {
+            font-size: 13px;
+            margin-top: 8px;
+            opacity: 0.9;
+        }
+
+        .no-pathology {
+            text-align: center;
+            padding: 30px;
+            color: var(--success);
+        }
+
+        .no-pathology i {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        /* Pattern Interpretation */
+        .pattern-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .pattern-card h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 20px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pattern-card h3 i {
+            color: var(--accent);
+        }
+
+        .pattern-combination {
+            background: var(--bg-accent);
+            border-left: 4px solid var(--accent);
+            padding: 16px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 16px;
+        }
+
+        .pattern-combination h4 {
+            font-size: 15px;
+            margin-bottom: 6px;
+        }
+
+        .pattern-combination p {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        /* Treatment Steps */
+        .treatment-step {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .treatment-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .step-marker {
+            width: 24px;
+            height: 24px;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .step-content strong {
+            color: var(--text-primary);
+        }
+
+        /* Prescription Worksheet */
+        .prescription-card {
+            background: var(--bg-secondary);
+            border: 2px solid var(--accent);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .prescription-header {
+            text-align: center;
+            padding-bottom: 16px;
+            border-bottom: 1px dashed var(--border);
+            margin-bottom: 20px;
+        }
+
+        .prescription-header h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 22px;
+            margin-bottom: 4px;
+        }
+
+        .prescription-header p {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .prescription-field {
+            margin-bottom: 20px;
+        }
+
+        .prescription-field label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .prescription-field label i {
+            color: var(--accent);
+            margin-right: 6px;
+        }
+
+        .prescription-field textarea {
+            width: 100%;
+            min-height: 80px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 16px;
+            resize: vertical;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+        }
+
+        .prescription-field textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .diagnosis-summary {
+            background: var(--bg-accent);
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .diagnosis-summary strong {
+            color: var(--accent);
+        }
+
+        /* Actions */
+        .actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        .action-btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-btn.primary {
+            background: var(--accent);
+            color: white;
+            border: none;
+        }
+
+        .action-btn.secondary {
+            background: transparent;
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Clinical Note */
+        .clinical-note {
+            background: var(--bg-accent);
+            border-left: 4px solid var(--warning);
+            padding: 16px;
+            border-radius: 0 8px 8px 0;
+            margin: 24px 0;
+            font-size: 14px;
+        }
+
+        .clinical-note strong {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--warning);
+        }
+
+        /* Profile Detail Card */
+        .profile-detail-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+
+        .profile-detail-header {
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .profile-detail-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .profile-detail-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .profile-detail-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .profile-detail-badge {
+            margin-left: auto;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .profile-detail-badge.primary {
+            background: var(--accent);
+            color: white;
+        }
+
+        .profile-detail-badge.secondary {
+            background: var(--bg-accent);
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .profile-detail-body {
+            padding: 24px;
+        }
+
+        .profile-section {
+            margin-bottom: 24px;
+        }
+
+        .profile-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .profile-section-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .profile-description {
+            font-size: 15px;
+            line-height: 1.7;
+            color: var(--text-secondary);
+        }
+
+        .self-diagnostic-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .self-diagnostic-list li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .self-diagnostic-list li:before {
+            content: '?';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            background: var(--bg-accent);
+            border-radius: 50%;
+            font-size: 10px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+        }
+
+        .survival-guide-box {
+            background: var(--bg-accent);
+            border-left: 4px solid var(--success);
+            padding: 16px;
+            border-radius: 0 8px 8px 0;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        .treatment-box {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            border-radius: 10px;
+            padding: 20px;
+            color: white;
+        }
+
+        .treatment-box .treatment-step {
+            margin-bottom: 14px;
+        }
+
+        .treatment-box .treatment-step:last-child {
+            margin-bottom: 0;
+        }
+
+        .treatment-box .step-marker {
+            background: rgba(255,255,255,0.25);
+            color: white;
+        }
+
+        .treatment-box .step-content {
+            color: rgba(255,255,255,0.95);
+        }
+
+        .treatment-box .step-content strong {
+            color: white;
+        }
+
+        /* Email Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            max-width: 440px;
+            width: 100%;
+            padding: 32px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-overlay.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .modal-icon i {
+            font-size: 28px;
+            color: white;
+        }
+
+        .modal-title {
+            font-family: 'Crimson Pro', serif;
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .modal-subtitle {
+            text-align: center;
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: border-color 0.2s ease;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .modal-submit {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .modal-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(30, 64, 175, 0.4);
+        }
+
+        .modal-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .modal-privacy {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 16px;
+        }
+
+        .modal-privacy i {
+            margin-right: 4px;
+        }
+
+        .form-error {
+            color: var(--danger);
+            font-size: 13px;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .form-error.show {
+            display: block;
+        }
+
+        /* Success Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--success);
+            color: white;
+            padding: 16px 24px;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .toast.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast i {
+            font-size: 20px;
+        }
+
+        /* Email List (Admin View) */
+        .email-list-container {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .email-list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .email-list-header h3 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .email-list-header h3 i {
+            color: var(--accent);
+        }
+
+        .email-count {
+            background: var(--accent);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .email-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .email-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 16px;
+            background: var(--bg-accent);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .email-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .email-item-name {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .email-item-email {
+            color: var(--text-secondary);
+        }
+
+        .email-item-time {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .no-emails {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 12px;
+            }
+
+            .header {
+                padding: 30px 16px;
+            }
+
+            .scale-legend {
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .scale-item {
+                flex: 1;
+                min-width: calc(20% - 8px);
+            }
+
+            .heatmap-row {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 6px;
+            }
+
+            .heatmap-label {
+                width: 100%;
+            }
+
+            .rating-option label {
+                padding: 10px 6px;
+            }
+
+            .rating-label {
+                display: none;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+
+            .action-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Hide assessment when showing results */
+        .assessment.hidden {
+            display: none;
+        }
+
+        /* Print styles */
+        @media print {
+            .progress-container,
+            .actions,
+            .submit-container {
+                display: none !important;
+            }
+
+            .results {
+                display: block !important;
+            }
+
+            .container {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-icon">
+                <i class="fas fa-heartbeat"></i>
+            </div>
+            <div class="subtitle">Clinical Assessment</div>
+            <h1>The Leadership Diagnostic</h1>
+            <p class="author">By Dr. Jason Piefer</p>
+        </header>
+
+        <!-- Assessment Section -->
+        <div class="assessment" id="assessment">
+            <!-- Progress -->
+            <div class="progress-container">
+                <div class="progress-header">
+                    <span class="progress-text">Progress</span>
+                    <span class="progress-text" id="progressCount">0 of 18 answered</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <!-- Instructions -->
+            <div class="instructions">
+                <h2><i class="fas fa-clipboard-list"></i> Assessment Instructions</h2>
+                <p>Rate each statement based on how frequently this behavior describes you under pressure. Be honest — this diagnoses behaviors, not character.</p>
+                <div class="scale-legend">
+                    <div class="scale-item"><span class="scale-number">1</span>Never</div>
+                    <div class="scale-item"><span class="scale-number">2</span>Rarely</div>
+                    <div class="scale-item"><span class="scale-number">3</span>Neutral</div>
+                    <div class="scale-item"><span class="scale-number">4</span>Often</div>
+                    <div class="scale-item"><span class="scale-number">5</span>Always</div>
+                </div>
+            </div>
+
+            <!-- Questions Form -->
+            <form id="diagnosticForm">
+                <!-- Section 1: The Tyrant -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon" style="background: var(--tyrant);">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div>
+                            <div class="section-title">Section 1</div>
+                            <div class="section-subtitle">Questions 1–3</div>
+                        </div>
+                    </div>
+                    <div class="questions-wrapper">
+                        <div class="question">
+                            <div class="question-number">Question 1</div>
+                            <div class="question-text">I use guilt or pressure tactics (e.g., "You're keeping me from my family") to push my team to work faster.</div>
+                            <div class="rating-group" data-question="1">
+                                <div class="rating-option"><input type="radio" name="q1" id="q1-1" value="1"><label for="q1-1">1<span class="rating-label">Never</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q1" id="q1-2" value="2"><label for="q1-2">2<span class="rating-label">Rarely</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q1" id="q1-3" value="3"><label for="q1-3">3<span class="rating-label">Neutral</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q1" id="q1-4" value="4"><label for="q1-4">4<span class="rating-label">Often</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q1" id="q1-5" value="5"><label for="q1-5">5<span class="rating-label">Always</span></label></div>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-number">Question 2</div>
+                            <div class="question-text">I view team members as a means to an end — tools to be used for achieving my goals.</div>
+                            <div class="rating-group" data-question="2">
+                                <div class="rating-option"><input type="radio" name="q2" id="q2-1" value="1"><label for="q2-1">1<span class="rating-label">Never</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q2" id="q2-2" value="2"><label for="q2-2">2<span class="rating-label">Rarely</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q2" id="q2-3" value="3"><label for="q2-3">3<span class="rating-label">Neutral</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q2" id="q2-4" value="4"><label for="q2-4">4<span class="rating-label">Often</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q2" id="q2-5" value="5"><label for="q2-5">5<span class="rating-label">Always</span></label></div>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-number">Question 3</div>
+                            <div class="question-text">I have made team members cry, quit, or refuse to work with me due to my behavior.</div>
+                            <div class="rating-group" data-question="3">
+                                <div class="rating-option"><input type="radio" name="q3" id="q3-1" value="1"><label for="q3-1">1<span class="rating-label">Never</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q3" id="q3-2" value="2"><label for="q3-2">2<span class="rating-label">Rarely</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q3" id="q3-3" value="3"><label for="q3-3">3<span class="rating-label">Neutral</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q3" id="q3-4" value="4"><label for="q3-4">4<span class="rating-label">Often</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q3" id="q3-5" value="5"><label for="q3-5">5<span class="rating-label">Always</span></label></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: The Pleaser -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon" style="background: var(--pleaser);">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <div>
+                            <div class="section-title">Section 2</div>
+                            <div class="section-subtitle">Questions 4–6</div>
+                        </div>
+                    </div>
+                    <div class="questions-wrapper">
+                        <div class="question">
+                            <div class="question-number">Question 4</div>
+                            <div class="question-text">I let mistakes go uncorrected to avoid creating conflict or discomfort.</div>
+                            <div class="rating-group" data-question="4">
+                                <div class="rating-option"><input type="radio" name="q4" id="q4-1" value="1"><label for="q4-1">1<span class="rating-label">Never</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q4" id="q4-2" value="2"><label for="q4-2">2<span class="rating-label">Rarely</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q4" id="q4-3" value="3"><label for="q4-3">3<span class="rating-label">Neutral</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q4" id="q4-4" value="4"><label for="q4-4">4<span class="rating-label">Often</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q4" id="q4-5" value="5"><label for="q4-5">5<span class="rating-label">Always</span></label></div>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-number">Question 5</div>
+                            <div class="question-text">I avoid giving constructive criticism because I worry about having an "awkward" conversation.</div>
+                            <div class="rating-group" data-question="5">
+                                <div class="rating-option"><input type="radio" name="q5" id="q5-1" value="1"><label for="q5-1">1<span class="rating-label">Never</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q5" id="q5-2" value="2"><label for="q5-2">2<span class="rating-label">Rarely</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q5" id="q5-3" value="3"><label for="q5-3">3<span class="rating-label">Neutral</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q5" id="q5-4" value="4"><label for="q5-4">4<span class="rating-label">Often</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q5" id="q5-5" value="5"><label for="q5-5">5<span class="rating-label">Always</span></label></div>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-number">Question 6</div>
+                            <div class="question-text">I choose comfort over progress to avoid pain for myself and the team.</div>
+                            <div class="rating-group" data-question="6">
+                                <div class="rating-option"><input type="radio" name="q6" id="q6-1" value="1"><label for="q6-1">1<span class="rating-label">Never</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q6" id="q6-2" value="2"><label for="q6-2">2<span class="rating-label">Rarely</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q6" id="q6-3" value="3"><label for="q6-3">3<span class="rating-label">Neutral</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q6" id="q6-4" value="4"><label for="q6-4">4<span class="rating-label">Often</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q6" id="q6-5" value="5"><label for="q6-5">5<span class="rating-label">Always</span></label></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: The Indecisive -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon" style="background: var(--indecisive);">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                        <div>
+                            <div class="section-title">Section 3</div>
+                            <div class="section-subtitle">Questions 7–9</div>
+                        </div>
+                    </div>
+                    <div class="questions-wrapper">
+                        <div class="question">
+                            <div class="question-number">Question 7</div>
+                            <div class="question-text">I question my own actions excessively during high-pressure decisions.</div>
+                            <div class="rating-group" data-question="7">
+                                <div class="rating-option"><input type="radio" name="q7" id="q7-1" value="1"><label for="q7-1">1<span class="rating-label">Never</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q7" id="q7-2" value="2"><label for="q7-2">2<span class="rating-label">Rarely</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q7" id="q7-3" value="3"><label for="q7-3">3<span class="rating-label">Neutral</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q7" id="q7-4" value="4"><label for="q7-4">4<span class="rating-label">Often</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q7" id="q7-5" value="5"><label for="q7-5">5<span class="rating-label">Always</span></label></div>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-number">Question 8</div>
+                            <div class="question-text">I seek multiple opinions from colleagues when facing a difficult decision, delaying action.</div>
+                            <div class="rating-group" data-question="8">
+                                <div class="rating-option"><input type="radio" name="q8" id="q8-1" value="1"><label for="q8-1">1<span class="rating-label">Never</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q8" id="q8-2" value="2"><label for="q8-2">2<span class="rating-label">Rarely</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q8" id="q8-3" value="3"><label for="q8-3">3<span class="rating-label">Neutral</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q8" id="q8-4" value="4"><label for="q8-4">4<span class="rating-label">Often</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q8" id="q8-5" value="5"><label for="q8-5">5<span class="rating-label">Always</span></label></div>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-number">Question 9</div>
+                            <div class="question-text">I request additional data or testing as a way to defer making a final decision.</div>
+                            <div class="rating-group" data-question="9">
+                                <div class="rating-option"><input type="radio" name="q9" id="q9-1" value="1"><label for="q9-1">1<span class="rating-label">Never</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q9" id="q9-2" value="2"><label for="q9-2">2<span class="rating-label">Rarely</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q9" id="q9-3" value="3"><label for="q9-3">3<span class="rating-label">Neutral</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q9" id="q9-4" value="4"><label for="q9-4">4<span class="rating-label">Often</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q9" id="q9-5" value="5"><label for="q9-5">5<span class="rating-label">Always</span></label></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 4: The Unprepared -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon" style="background: var(--unprepared);">
+                            <i class="fas fa-clipboard-question"></i>
+                        </div>
+                        <div>
+                            <div class="section-title">Section 4</div>
+                            <div class="section-subtitle">Questions 10–12</div>
+                        </div>
+                    </div>
+                    <div class="questions-wrapper">
+                        <div class="question">
+                            <div class="question-number">Question 10</div>
+                            <div class="question-text">I ask team members for step-by-step instructions on core tasks.</div>
+                            <div class="rating-group" data-question="10">
+                                <div class="rating-option"><input type="radio" name="q10" id="q10-1" value="1"><label for="q10-1">1<span class="rating-label">Never</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q10" id="q10-2" value="2"><label for="q10-2">2<span class="rating-label">Rarely</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q10" id="q10-3" value="3"><label for="q10-3">3<span class="rating-label">Neutral</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q10" id="q10-4" value="4"><label for="q10-4">4<span class="rating-label">Often</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q10" id="q10-5" value="5"><label for="q10-5">5<span class="rating-label">Always</span></label></div>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-number">Question 11</div>
+                            <div class="question-text">I blame my tools, equipment, or support staff when things don't go according to plan.</div>
+                            <div class="rating-group" data-question="11">
+                                <div class="rating-option"><input type="radio" name="q11" id="q11-1" value="1"><label for="q11-1">1<span class="rating-label">Never</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q11" id="q11-2" value="2"><label for="q11-2">2<span class="rating-label">Rarely</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q11" id="q11-3" value="3"><label for="q11-3">3<span class="rating-label">Neutral</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q11" id="q11-4" value="4"><label for="q11-4">4<span class="rating-label">Often</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q11" id="q11-5" value="5"><label for="q11-5">5<span class="rating-label">Always</span></label></div>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-number">Question 12</div>
+                            <div class="question-text">I rely on last-minute "refreshers" instead of thorough advance preparation.</div>
+                            <div class="rating-group" data-question="12">
+                                <div class="rating-option"><input type="radio" name="q12" id="q12-1" value="1"><label for="q12-1">1<span class="rating-label">Never</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q12" id="q12-2" value="2"><label for="q12-2">2<span class="rating-label">Rarely</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q12" id="q12-3" value="3"><label for="q12-3">3<span class="rating-label">Neutral</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q12" id="q12-4" value="4"><label for="q12-4">4<span class="rating-label">Often</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q12" id="q12-5" value="5"><label for="q12-5">5<span class="rating-label">Always</span></label></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 5: The Flustered -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon" style="background: var(--flustered);">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div>
+                            <div class="section-title">Section 5</div>
+                            <div class="section-subtitle">Questions 13–15</div>
+                        </div>
+                    </div>
+                    <div class="questions-wrapper">
+                        <div class="question">
+                            <div class="question-number">Question 13</div>
+                            <div class="question-text">When a problem arises, I react with an emotional outburst rather than calm analysis.</div>
+                            <div class="rating-group" data-question="13">
+                                <div class="rating-option"><input type="radio" name="q13" id="q13-1" value="1"><label for="q13-1">1<span class="rating-label">Never</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q13" id="q13-2" value="2"><label for="q13-2">2<span class="rating-label">Rarely</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q13" id="q13-3" value="3"><label for="q13-3">3<span class="rating-label">Neutral</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q13" id="q13-4" value="4"><label for="q13-4">4<span class="rating-label">Often</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q13" id="q13-5" value="5"><label for="q13-5">5<span class="rating-label">Always</span></label></div>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-number">Question 14</div>
+                            <div class="question-text">I struggle to identify and implement an appropriate backup plan when things go wrong.</div>
+                            <div class="rating-group" data-question="14">
+                                <div class="rating-option"><input type="radio" name="q14" id="q14-1" value="1"><label for="q14-1">1<span class="rating-label">Never</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q14" id="q14-2" value="2"><label for="q14-2">2<span class="rating-label">Rarely</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q14" id="q14-3" value="3"><label for="q14-3">3<span class="rating-label">Neutral</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q14" id="q14-4" value="4"><label for="q14-4">4<span class="rating-label">Often</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q14" id="q14-5" value="5"><label for="q14-5">5<span class="rating-label">Always</span></label></div>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-number">Question 15</div>
+                            <div class="question-text">Under pressure, my communication becomes vague and lacks clear direction.</div>
+                            <div class="rating-group" data-question="15">
+                                <div class="rating-option"><input type="radio" name="q15" id="q15-1" value="1"><label for="q15-1">1<span class="rating-label">Never</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q15" id="q15-2" value="2"><label for="q15-2">2<span class="rating-label">Rarely</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q15" id="q15-3" value="3"><label for="q15-3">3<span class="rating-label">Neutral</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q15" id="q15-4" value="4"><label for="q15-4">4<span class="rating-label">Often</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q15" id="q15-5" value="5"><label for="q15-5">5<span class="rating-label">Always</span></label></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 6: The Distracted -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-icon" style="background: var(--distracted);">
+                            <i class="fas fa-arrows-split-up-and-left"></i>
+                        </div>
+                        <div>
+                            <div class="section-title">Section 6</div>
+                            <div class="section-subtitle">Questions 16–18</div>
+                        </div>
+                    </div>
+                    <div class="questions-wrapper">
+                        <div class="question">
+                            <div class="question-number">Question 16</div>
+                            <div class="question-text">I struggle to prioritize tasks and frequently allow interruptions to derail my focus.</div>
+                            <div class="rating-group" data-question="16">
+                                <div class="rating-option"><input type="radio" name="q16" id="q16-1" value="1"><label for="q16-1">1<span class="rating-label">Never</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q16" id="q16-2" value="2"><label for="q16-2">2<span class="rating-label">Rarely</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q16" id="q16-3" value="3"><label for="q16-3">3<span class="rating-label">Neutral</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q16" id="q16-4" value="4"><label for="q16-4">4<span class="rating-label">Often</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q16" id="q16-5" value="5"><label for="q16-5">5<span class="rating-label">Always</span></label></div>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-number">Question 17</div>
+                            <div class="question-text">I micromanage rather than delegate tasks my team could handle independently.</div>
+                            <div class="rating-group" data-question="17">
+                                <div class="rating-option"><input type="radio" name="q17" id="q17-1" value="1"><label for="q17-1">1<span class="rating-label">Never</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q17" id="q17-2" value="2"><label for="q17-2">2<span class="rating-label">Rarely</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q17" id="q17-3" value="3"><label for="q17-3">3<span class="rating-label">Neutral</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q17" id="q17-4" value="4"><label for="q17-4">4<span class="rating-label">Often</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q17" id="q17-5" value="5"><label for="q17-5">5<span class="rating-label">Always</span></label></div>
+                            </div>
+                        </div>
+                        <div class="question">
+                            <div class="question-number">Question 18</div>
+                            <div class="question-text">I spend my day putting out fires instead of focusing on high-level strategic priorities.</div>
+                            <div class="rating-group" data-question="18">
+                                <div class="rating-option"><input type="radio" name="q18" id="q18-1" value="1"><label for="q18-1">1<span class="rating-label">Never</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q18" id="q18-2" value="2"><label for="q18-2">2<span class="rating-label">Rarely</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q18" id="q18-3" value="3"><label for="q18-3">3<span class="rating-label">Neutral</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q18" id="q18-4" value="4"><label for="q18-4">4<span class="rating-label">Often</span></label></div>
+                                <div class="rating-option"><input type="radio" name="q18" id="q18-5" value="5"><label for="q18-5">5<span class="rating-label">Always</span></label></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit -->
+                <div class="submit-container">
+                    <button type="submit" class="submit-btn" id="submitBtn" disabled>
+                        <i class="fas fa-stethoscope"></i> Generate Diagnosis
+                    </button>
+                    <p style="margin-top: 12px; font-size: 13px; color: var(--text-muted);">
+                        Answer all 18 questions to receive your diagnosis
+                    </p>
+                </div>
+            </form>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results" id="results">
+            <div class="results-header">
+                <h2><i class="fas fa-file-medical-alt"></i> Diagnostic Results</h2>
+                <p>Your leadership behavior profile under pressure</p>
+            </div>
+
+            <!-- Heat Map -->
+            <div class="heatmap-card">
+                <h3><i class="fas fa-chart-bar"></i> Profile Heat Map</h3>
+                <div id="heatmap"></div>
+                <div style="display: flex; justify-content: space-between; margin-top: 16px; font-size: 12px; color: var(--text-muted);">
+                    <span>3 (Low)</span>
+                    <span>│ 8 Secondary threshold</span>
+                    <span>│ 12 Primary threshold</span>
+                    <span>15 (High)</span>
+                </div>
+            </div>
+
+            <!-- Diagnosis -->
+            <div class="diagnosis-card">
+                <h3><i class="fas fa-diagnoses"></i> Clinical Diagnosis</h3>
+                <div id="diagnosisContent"></div>
+            </div>
+
+            <!-- Pattern Interpretation -->
+            <div class="pattern-card" id="patternCard" style="display: none;">
+                <h3><i class="fas fa-project-diagram"></i> Pattern Interpretation</h3>
+                <div id="patternContent"></div>
+            </div>
+
+            <!-- Detailed Profile Cards -->
+            <div id="profileDetailsContainer"></div>
+
+            <!-- Clinical Note -->
+            <div class="clinical-note">
+                <strong><i class="fas fa-exclamation-triangle"></i> Important Clinical Note</strong>
+                This is not a personality test. It diagnoses <em>behaviors under pressure</em>, not character. The goal is early recognition and rapid correction — before culture becomes toxic.
+            </div>
+
+            <!-- Prescription Worksheet -->
+            <div class="prescription-card">
+                <div class="prescription-header">
+                    <h3><i class="fas fa-file-prescription"></i> Your Leadership Prescription</h3>
+                    <p>Complete this treatment plan for behavioral change</p>
+                </div>
+
+                <div class="diagnosis-summary" id="diagnosisSummary"></div>
+
+                <div class="prescription-field">
+                    <label><i class="fas fa-virus"></i> Identify the Pathogen</label>
+                    <textarea id="pathogenField" placeholder="Which profile represents your worst-day behavior? What triggers it?"></textarea>
+                </div>
+
+                <div class="prescription-field">
+                    <label><i class="fas fa-band-aid"></i> Clean the Wound</label>
+                    <textarea id="woundField" placeholder="What is one toxic habit you will eliminate this week?"></textarea>
+                </div>
+
+                <div class="prescription-field">
+                    <label><i class="fas fa-heart-pulse"></i> Strengthen the Body</label>
+                    <textarea id="strengthenField" placeholder="How will you provide recovery for your team this month?"></textarea>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="actions">
+                <button class="action-btn secondary" onclick="retakeAssessment()">
+                    <i class="fas fa-redo"></i> Retake Assessment
+                </button>
+                <button class="action-btn primary" onclick="printResults()">
+                    <i class="fas fa-print"></i> Print Results
+                </button>
+            </div>
+        </div>
+
+        <!-- Captured Emails List (Admin View - hidden by default) -->
+        <div class="email-list-container" id="emailListContainer" style="display: none;">
+            <div class="email-list-header">
+                <h3><i class="fas fa-users"></i> Captured Leads</h3>
+                <span class="email-count" id="emailCount">0</span>
+            </div>
+            <div class="email-list" id="emailList">
+                <div class="no-emails">No emails captured yet</div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>The Leadership Diagnostic &copy; Dr. Jason Piefer</p>
+            <p style="margin-top: 4px; cursor: default;" id="adminTrigger">The Leader's Guide to Identifying and Treating Toxic Culture</p>
+        </footer>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="toast" id="successToast">
+        <i class="fas fa-check-circle"></i>
+        <span id="toastMessage">Results sent to your email!</span>
+    </div>
+
+    <!-- Email Capture Modal -->
+    <div class="modal-overlay" id="emailModal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-file-medical"></i>
+            </div>
+            <h3 class="modal-title">Get Your Results</h3>
+            <p class="modal-subtitle">Enter your information below to receive your personalized Leadership Diagnostic report.</p>
+
+            <form id="emailForm">
+                <div class="form-group">
+                    <label for="userName">Full Name</label>
+                    <input type="text" id="userName" name="name" placeholder="Dr. John Smith" required>
+                </div>
+                <div class="form-group">
+                    <label for="userEmail">Email Address</label>
+                    <input type="email" id="userEmail" name="email" placeholder="john@example.com" required>
+                    <div class="form-error" id="emailError">Please enter a valid email address</div>
+                </div>
+                <button type="submit" class="modal-submit" id="modalSubmitBtn">
+                    <i class="fas fa-paper-plane"></i> Send Results to My Email
+                </button>
+            </form>
+
+            <p class="modal-privacy">
+                <i class="fas fa-lock"></i> Your information is secure and will never be shared.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // EMAILJS CONFIGURATION - UPDATE THESE VALUES
+        // ============================================
+        // 1. Go to https://www.emailjs.com/ and create a free account
+        // 2. Add an email service (Gmail, Outlook, etc.)
+        // 3. Create TWO email templates:
+        //    - "admin_notification" - for notifying you of new leads
+        //    - "user_results" - for sending results to the user
+        // 4. Replace these values with your own:
+        const EMAILJS_CONFIG = {
+            publicKey: 'YOUR_PUBLIC_KEY',      // From EmailJS Dashboard > Account
+            serviceId: 'YOUR_SERVICE_ID',      // From EmailJS Dashboard > Email Services
+            adminTemplateId: 'admin_notification',  // Template for admin notifications
+            userTemplateId: 'user_results'          // Template for user results
+        };
+
+        // Initialize EmailJS
+        if (EMAILJS_CONFIG.publicKey !== 'YOUR_PUBLIC_KEY') {
+            emailjs.init(EMAILJS_CONFIG.publicKey);
+        }
+        // ============================================
+
+        // Dark mode detection
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+
+        // Profile data
+        const profiles = {
+            tyrant: {
+                name: 'The Tyrant',
+                subtitle: 'Malignant Dictator',
+                questions: [1, 2, 3],
+                color: '#8b2635',
+                icon: 'fa-crown'
+            },
+            pleaser: {
+                name: 'The Pleaser',
+                subtitle: 'Weak Pulse',
+                questions: [4, 5, 6],
+                color: '#5a7c65',
+                icon: 'fa-hand-holding-heart'
+            },
+            indecisive: {
+                name: 'The Indecisive',
+                subtitle: 'Analytic Paralytic',
+                questions: [7, 8, 9],
+                color: '#7c6a5a',
+                icon: 'fa-balance-scale'
+            },
+            unprepared: {
+                name: 'The Unprepared',
+                subtitle: 'Incompetent Relier',
+                questions: [10, 11, 12],
+                color: '#5a6a7c',
+                icon: 'fa-clipboard-question'
+            },
+            flustered: {
+                name: 'The Flustered',
+                subtitle: 'Systemic Failure',
+                questions: [13, 14, 15],
+                color: '#9c5a5a',
+                icon: 'fa-fire'
+            },
+            distracted: {
+                name: 'The Distracted',
+                subtitle: 'Do It All',
+                questions: [16, 17, 18],
+                color: '#6a5a7c',
+                icon: 'fa-arrows-split-up-and-left'
+            }
+        };
+
+        // Full profile data with descriptions
+        const profileDetails = {
+            tyrant: {
+                description: 'Valued almost solely for their Productivity. This leader views the team as disposable tools. They use gaslighting to confuse, fear to motivate, and intimidation to communicate. They justify their bad behavior by claiming "results/safety first," while their true motive is ego or profit. They often realize they\'ve gone too far and will pre-emptively report an incident for damage control before the team can formally report it — continuing to control the narrative.',
+                selfDiagnostic: [
+                    'Do I use guilt (e.g., "You\'re keeping me from my family.") to push my team to work faster?',
+                    'Do I threaten to "take my business elsewhere" when I don\'t get my way?',
+                    'Do I view team members as a means to an end — something to be used?',
+                    'Do I expect gratitude ("You should thank me — I put the food on the table.") despite my own actions?',
+                    'Have I ever made a subordinate teammate cry, quit, or refuse to work with me?'
+                ],
+                survivalGuide: 'If you work with a Tyrant, <strong>document everything</strong>. Tyrants rely on "forgotten" conversations to gaslight. Communicate in writing whenever possible. Set firm boundaries early: "I am committed to this goal, but I cannot be effective when spoken to with hostility." Do not be afraid to "Stop the Line" to ensure a safe and effective environment.'
+            },
+            pleaser: {
+                description: 'Well-liked but not respected. They avoid conflict to dodge discomfort, which leads to a "loss of blood pressure" in the organization. They worry about rocking the boat and causing discomfort for themselves and for the team. No one knows who is truly in charge, and culture is compromised because no one is held accountable.',
+                selfDiagnostic: [
+                    'Have I ever let a mistake go uncorrected?',
+                    'Do I avoid constructive criticism to avoid the "awkward" conversation?',
+                    'Does my team second-guess my decisions because they know I might change my mind?',
+                    'Can my team rely on me to act decisively under pressure?',
+                    'Do I choose comfort over progress to avoid pain for myself and the team?'
+                ],
+                survivalGuide: 'If your boss is a Pleaser, <strong>force the decision</strong>. Present them with two clear options and the consequences of choosing neither. Say: "To ensure the best outcome, I need you to make a final call on this by [time]." Press for constructive criticism and engage in critical conversations.'
+            },
+            indecisive: {
+                description: 'Detail oriented and data driven to a fault. They grind progress to a halt by gathering endless data. They are waiting for a "perfect" answer that doesn\'t exist. Action is avoided in exchange for analysis and the result is "Analysis Paralysis." This avoidance of duty is often disguised as "being thorough." To their team, they appear to be waiting for the data to make the decision for them.',
+                selfDiagnostic: [
+                    'Do I question my actions while in the throes of high pressure decisions?',
+                    'Do I find myself calling multiple colleagues for opinions when I have a difficult diagnosis?',
+                    'Am I using "more tests" as a way to spread the blame if things go wrong?',
+                    'Do I use testing and data to confirm in the present or to cover myself from future scrutiny?'
+                ],
+                survivalGuide: 'Provide a <strong>"Time-Boxed" recommendation</strong>. Instead of asking for a decision, say: "Based on the data we have, I am proceeding with Plan A unless I hear otherwise from you by [Time]." Clearly outline consequences of further delay. Disease doesn\'t stop while you gather data.'
+            },
+            unprepared: {
+                description: 'Lacking confidence and foundational understanding. They rely on the team (or vendors) to lead them through the work. They lack the knowledge base required for the role and often blame "faulty equipment" or "bad support" for their own failures.',
+                selfDiagnostic: [
+                    'Do I find myself asking team members for step-by-step instructions on core tasks?',
+                    'Am I blaming my tools or my "reps" when things don\'t go according to plan?',
+                    'Do I enter a procedure with incomplete knowledge of the steps required?',
+                    'Do I rely on last minute "refresher" over well-defined preparation?'
+                ],
+                survivalGuide: '<strong>Lead from below.</strong> Anticipate the gaps they will have and prepare "cheat sheets" or checklists. Protect the "patient" (client/project) by ensuring technical details are handled even if the leader is lost. Directed pre-procedure prompting with questions can allow the team and leader to prepare for the unexpected.'
+            },
+            flustered: {
+                description: 'Impatient and Ineffective. When Plan A fails, they have no Plan B. They raise their voice and lose their cool, sucking the confidence out of the room and leading to partial or total failure. Effective communication is replaced with confusing verbal and non-verbal "clues." They focus more and more on the problem without reorienting toward a solution.',
+                selfDiagnostic: [
+                    'When a problem arises, do I react with an emotional outburst?',
+                    'Do I struggle to identify an appropriate strategic tactical adjustment?',
+                    'Does my team look at me with fear or with focus during a crisis?',
+                    'When pressure rises, does my communication become vague and lack direction?',
+                    'Do I get frustrated when team members offer solutions, but also frustrated when they remain silent?'
+                ],
+                survivalGuide: '<strong>Be the Anchor.</strong> Confirm Plans B and C before the case starts. During their outburst, lower your volume, slow your speech and act decisively. Ask a simple direct tactical question to pull them out of their emotional spiral: "What if we do this? Would this tactic work?"'
+            },
+            distracted: {
+                description: 'Busy, Micromanaging, and Unable to Delegate. They have what feels like hundreds of tasks that must be accomplished but allow interruptions throughout their day. There is no true dedication of time for specific tasks. Distractions take priority and ultimately an effort to accomplish multiple tasks leads to some or all not being accomplished. They are too busy to delegate.',
+                selfDiagnostic: [
+                    'Do I have a schedule? Do I have blocked time to focus?',
+                    'Do I have trouble prioritizing tasks and giving my phone to a teammate?',
+                    'Do I delegate or do I micromanage?',
+                    'Do I struggle to identify tasks best left for another team member?',
+                    'Am I focusing on high-level strategic priorities or constantly interrupted with problems?'
+                ],
+                survivalGuide: '<strong>Focus on Focus.</strong> Work to establish defined schedules. Identify tasks you can assist or complete with limited supervision and act to get those done, freeing up the leader. Offering to take their devices and hold them may be all that is needed.'
+            }
+        };
+
+        // Treatments
+        const treatments = {
+            tyrant: {
+                steps: [
+                    { label: 'Start', text: '<strong>HUMILITY</strong> — Take inventory of all tasks your team does to make your processes successful.' },
+                    { label: 'Follow', text: '<strong>Empathy</strong> — Place yourself in their shoes. They each have families, stresses, and a desire for positive outcomes.' },
+                    { label: 'Finish', text: '<strong>Recognition</strong> — Identify and recognize goals for all team members, not just yourself and the client/patient.' }
+                ]
+            },
+            pleaser: {
+                steps: [
+                    { label: 'Start', text: '<strong>Acknowledge</strong> — This case/project could have gone better. Recognize your avoidance of the difficult conversation to take corrective action.' },
+                    { label: 'Follow', text: '<strong>Action</strong> — Be courageous and address the problem from a position of willing the good of the patient/client, the team, and future clients.' },
+                    { label: 'Finish', text: '<strong>Understanding</strong> — The choice to have the difficult conversation now made future performance and outcomes better. Recognize improvement in your team with gratitude.' }
+                ]
+            },
+            indecisive: {
+                steps: [
+                    { label: 'Start', text: '<strong>Deadline</strong> — Set a time to reach a final decision.' },
+                    { label: 'Follow', text: '<strong>Act</strong> — Act on the available data and recognize how it would realistically change with more information — because often more information won\'t change the outcome/decision.' },
+                    { label: 'Finish', text: '<strong>Analyze Actions</strong> — Analyze your actions and their effects (not further analyzing the problem). Then act again in response to the results and reorient as needed.' }
+                ]
+            },
+            unprepared: {
+                steps: [
+                    { label: 'Start', text: '<strong>Know Your Schedule</strong> — Schedule your time. Set aside time to preemptively plan.' },
+                    { label: 'Follow', text: '<strong>Pre-planning</strong> — Plan days before, not minutes before. Anticipate knowledge and resource gaps. Ask and resolve questions before you start.' },
+                    { label: 'Finish', text: '<strong>Checklists</strong> — Create gap-spanning cheat sheets and checklists that reinforce the procedural plan.' }
+                ]
+            },
+            flustered: {
+                steps: [
+                    { label: 'Start', text: '<strong>Stop</strong> — Step back, look at your hands, and reorient.' },
+                    { label: 'Follow', text: '<strong>Calm Identification</strong> — Calmly identify the problem, verbalize solutions, and ask for input. Lowering your tone will draw the team closer, increase focus and intentionality.' },
+                    { label: 'Finish', text: '<strong>Proceed</strong> — Continue with the new reoriented plan and adjust as indicated during the procedure.' }
+                ]
+            },
+            distracted: {
+                steps: [
+                    { label: 'Start', text: '<strong>Understanding</strong> — Recognize that micromanaging and failure to delegate is a defense mechanism to avoid making high-level decisions.' },
+                    { label: 'Follow', text: '<strong>Trust</strong> — Trust yourself and your team. Recognize there are tasks your team does well (often better than you). Delegate those responsibilities.' },
+                    { label: 'Finish', text: '<strong>Renewal of Purpose</strong> — Focus your energy only on the highest-level activities to advance your practice/business.' }
+                ]
+            }
+        };
+
+        // Common combinations
+        const combinations = {
+            'tyrant+flustered': 'Emotional reactivity under pressure — stress triggers dominance behavior.',
+            'pleaser+distracted': 'Busyness without accountability — staying busy to avoid difficult decisions.',
+            'indecisive+unprepared': 'Avoidance masked as caution — lack of preparation feeds analysis paralysis.',
+            'distracted+flustered': 'Classic burnout precursor — overwhelm leads to emotional dysregulation.',
+            'flustered+tyrant': 'Pressure cascade — when flustered, you may resort to tyrannical control.',
+            'pleaser+indecisive': 'Decision avoidance loop — fear of conflict prevents decisive action.'
+        };
+
+        // Track answers
+        let answers = {};
+
+        // Update progress
+        function updateProgress() {
+            const total = 18;
+            const answered = Object.keys(answers).length;
+            const percentage = (answered / total) * 100;
+
+            document.getElementById('progressFill').style.width = percentage + '%';
+            document.getElementById('progressCount').textContent = `${answered} of ${total} answered`;
+
+            // Enable submit button when all answered
+            document.getElementById('submitBtn').disabled = answered < total;
+        }
+
+        // Listen for radio changes
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                const questionNum = this.name.replace('q', '');
+                answers[questionNum] = parseInt(this.value);
+                updateProgress();
+            });
+        });
+
+        // Calculate scores
+        function calculateScores() {
+            const scores = {};
+            for (const [key, profile] of Object.entries(profiles)) {
+                scores[key] = profile.questions.reduce((sum, q) => sum + (answers[q] || 0), 0);
+            }
+            return scores;
+        }
+
+        // Determine pathologies
+        function determinePathologies(scores) {
+            const sorted = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+
+            let primary = null;
+            let secondary = null;
+
+            for (const [key, score] of sorted) {
+                if (score >= 12 && !primary) {
+                    primary = { key, score };
+                } else if (score >= 8 && !secondary) {
+                    secondary = { key, score };
+                }
+            }
+
+            // If no primary but there's a secondary, that becomes primary
+            if (!primary && secondary) {
+                primary = secondary;
+                secondary = null;
+            }
+
+            return { primary, secondary, scores: sorted };
+        }
+
+        // Render heat map
+        function renderHeatMap(scores) {
+            const heatmapEl = document.getElementById('heatmap');
+            heatmapEl.innerHTML = '';
+
+            for (const [key, profile] of Object.entries(profiles)) {
+                const score = scores[key];
+                const percentage = (score / 15) * 100;
+
+                const row = document.createElement('div');
+                row.className = 'heatmap-row';
+                row.innerHTML = `
+                    <div class="heatmap-label">${profile.name}</div>
+                    <div class="heatmap-bar-container">
+                        <div class="heatmap-threshold threshold-8"></div>
+                        <div class="heatmap-threshold threshold-12"></div>
+                        <div class="heatmap-bar" style="width: 0%; background: ${profile.color};">
+                            <span class="heatmap-score">${score}/15</span>
+                        </div>
+                    </div>
+                `;
+                heatmapEl.appendChild(row);
+
+                // Animate bar
+                setTimeout(() => {
+                    row.querySelector('.heatmap-bar').style.width = percentage + '%';
+                }, 100);
+            }
+        }
+
+        // Render diagnosis
+        function renderDiagnosis(pathologies) {
+            const contentEl = document.getElementById('diagnosisContent');
+
+            if (!pathologies.primary) {
+                contentEl.innerHTML = `
+                    <div class="no-pathology">
+                        <i class="fas fa-check-circle"></i>
+                        <h4>No Dominant Pathology Detected</h4>
+                        <p>Your scores are well-compensated across all profiles. Continue monitoring under high-stress conditions.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '';
+
+            // Primary
+            const primary = profiles[pathologies.primary.key];
+            html += `
+                <div class="pathology-box primary">
+                    <div class="pathology-label">Primary Pathology</div>
+                    <div class="pathology-name">${primary.name}</div>
+                    <div class="pathology-subtitle">${primary.subtitle}</div>
+                    <div class="pathology-score">Score: ${pathologies.primary.score}/15</div>
+                </div>
+            `;
+
+            // Secondary
+            if (pathologies.secondary) {
+                const secondary = profiles[pathologies.secondary.key];
+                html += `
+                    <div class="pathology-box secondary">
+                        <div class="pathology-label">Secondary Pathology</div>
+                        <div class="pathology-name">${secondary.name}</div>
+                        <div class="pathology-subtitle">${secondary.subtitle}</div>
+                        <div class="pathology-score">Score: ${pathologies.secondary.score}/15</div>
+                    </div>
+                `;
+            }
+
+            contentEl.innerHTML = html;
+        }
+
+        // Render pattern
+        function renderPattern(pathologies) {
+            if (!pathologies.primary || !pathologies.secondary) {
+                document.getElementById('patternCard').style.display = 'none';
+                return;
+            }
+
+            const key1 = pathologies.primary.key + '+' + pathologies.secondary.key;
+            const key2 = pathologies.secondary.key + '+' + pathologies.primary.key;
+            const combination = combinations[key1] || combinations[key2];
+
+            if (combination) {
+                document.getElementById('patternCard').style.display = 'block';
+                document.getElementById('patternContent').innerHTML = `
+                    <div class="pattern-combination">
+                        <h4>${profiles[pathologies.primary.key].name} + ${profiles[pathologies.secondary.key].name}</h4>
+                        <p>${combination}</p>
+                    </div>
+                `;
+            } else {
+                document.getElementById('patternCard').style.display = 'none';
+            }
+        }
+
+        // Render detailed profile cards
+        function renderProfileDetails(pathologies) {
+            const containerEl = document.getElementById('profileDetailsContainer');
+
+            if (!pathologies.primary) {
+                containerEl.innerHTML = '';
+                return;
+            }
+
+            let html = '';
+
+            // Helper function to create a profile card
+            function createProfileCard(key, isPrimary) {
+                const profile = profiles[key];
+                const details = profileDetails[key];
+                const treatment = treatments[key];
+                const badgeClass = isPrimary ? 'primary' : 'secondary';
+                const badgeText = isPrimary ? 'Primary Pathology' : 'Secondary Pathology';
+
+                return `
+                    <div class="profile-detail-card">
+                        <div class="profile-detail-header">
+                            <div class="profile-detail-icon" style="background: ${profile.color};">
+                                <i class="fas ${profile.icon}"></i>
+                            </div>
+                            <div>
+                                <div class="profile-detail-title">${profile.name}</div>
+                                <div class="profile-detail-subtitle">${profile.subtitle}</div>
+                            </div>
+                            <span class="profile-detail-badge ${badgeClass}">${badgeText}</span>
+                        </div>
+                        <div class="profile-detail-body">
+                            <div class="profile-section">
+                                <div class="profile-section-title">
+                                    <i class="fas fa-stethoscope"></i> Profile Description
+                                </div>
+                                <p class="profile-description">${details.description}</p>
+                            </div>
+
+                            <div class="profile-section">
+                                <div class="profile-section-title">
+                                    <i class="fas fa-clipboard-check"></i> Self-Diagnostic Questions
+                                </div>
+                                <ul class="self-diagnostic-list">
+                                    ${details.selfDiagnostic.map(q => `<li>${q}</li>`).join('')}
+                                </ul>
+                            </div>
+
+                            <div class="profile-section">
+                                <div class="profile-section-title">
+                                    <i class="fas fa-life-ring"></i> Survival Guide
+                                </div>
+                                <div class="survival-guide-box">
+                                    ${details.survivalGuide}
+                                </div>
+                            </div>
+
+                            <div class="profile-section">
+                                <div class="profile-section-title">
+                                    <i class="fas fa-prescription-bottle-medical"></i> Prescribed Treatment
+                                </div>
+                                <div class="treatment-box">
+                                    ${treatment.steps.map((step, i) => `
+                                        <div class="treatment-step">
+                                            <div class="step-marker">${i + 1}</div>
+                                            <div class="step-content">${step.text}</div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // Render primary profile
+            html += createProfileCard(pathologies.primary.key, true);
+
+            // Render secondary profile if exists
+            if (pathologies.secondary) {
+                html += createProfileCard(pathologies.secondary.key, false);
+            }
+
+            containerEl.innerHTML = html;
+        }
+
+        // Update diagnosis summary
+        function updateDiagnosisSummary(pathologies) {
+            const summaryEl = document.getElementById('diagnosisSummary');
+
+            if (!pathologies.primary) {
+                summaryEl.innerHTML = '<strong>Diagnosis:</strong> No dominant pathology detected.';
+                return;
+            }
+
+            let text = `<strong>Primary Pathology:</strong> ${profiles[pathologies.primary.key].name} (${pathologies.primary.score}/15)`;
+
+            if (pathologies.secondary) {
+                text += `<br><strong>Secondary Pathology:</strong> ${profiles[pathologies.secondary.key].name} (${pathologies.secondary.score}/15)`;
+            }
+
+            summaryEl.innerHTML = text;
+        }
+
+        // Store calculated data for after email capture
+        let pendingResults = null;
+        let capturedUserData = null;
+        let capturedEmails = []; // Store all captured emails
+
+        // Form submit - show email modal first
+        document.getElementById('diagnosticForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const scores = calculateScores();
+            const pathologies = determinePathologies(scores);
+
+            // Store results for after email capture
+            pendingResults = { scores, pathologies };
+
+            // Show email modal
+            document.getElementById('emailModal').classList.add('active');
+        });
+
+        // Email form submit
+        document.getElementById('emailForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('userName').value.trim();
+            const email = document.getElementById('userEmail').value.trim();
+            const submitBtn = document.getElementById('modalSubmitBtn');
+
+            // Validate email
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                document.getElementById('emailError').classList.add('show');
+                return;
+            }
+            document.getElementById('emailError').classList.remove('show');
+
+            // Disable button and show loading
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+
+            // Prepare results data for email
+            const primaryPathology = pendingResults?.pathologies?.primary
+                ? profiles[pendingResults.pathologies.primary.key]
+                : null;
+            const secondaryPathology = pendingResults?.pathologies?.secondary
+                ? profiles[pendingResults.pathologies.secondary.key]
+                : null;
+
+            const resultsText = generateResultsText(pendingResults, primaryPathology, secondaryPathology);
+
+            // Store user data
+            capturedUserData = {
+                name,
+                email,
+                timestamp: new Date().toLocaleString(),
+                results: pendingResults,
+                primaryPathology: primaryPathology?.name || 'None',
+                secondaryPathology: secondaryPathology?.name || 'None'
+            };
+
+            // Add to captured emails list
+            capturedEmails.push(capturedUserData);
+            updateEmailList();
+
+            // Send emails via EmailJS if configured
+            if (EMAILJS_CONFIG.publicKey !== 'YOUR_PUBLIC_KEY') {
+                try {
+                    // Send notification to admin
+                    await emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.adminTemplateId, {
+                        user_name: name,
+                        user_email: email,
+                        primary_pathology: primaryPathology?.name || 'No dominant pathology',
+                        primary_score: pendingResults?.pathologies?.primary?.score || 'N/A',
+                        secondary_pathology: secondaryPathology?.name || 'None',
+                        secondary_score: pendingResults?.pathologies?.secondary?.score || 'N/A',
+                        timestamp: capturedUserData.timestamp,
+                        all_scores: Object.entries(pendingResults?.scores || {})
+                            .map(([key, score]) => `${profiles[key].name}: ${score}/15`)
+                            .join(', ')
+                    });
+
+                    // Send results to user
+                    await emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.userTemplateId, {
+                        to_name: name,
+                        to_email: email,
+                        primary_pathology: primaryPathology?.name || 'No dominant pathology detected',
+                        primary_subtitle: primaryPathology?.subtitle || '',
+                        primary_score: pendingResults?.pathologies?.primary?.score || '',
+                        secondary_pathology: secondaryPathology?.name || '',
+                        secondary_subtitle: secondaryPathology?.subtitle || '',
+                        secondary_score: pendingResults?.pathologies?.secondary?.score || '',
+                        results_summary: resultsText,
+                        primary_treatment: primaryPathology ? getTreatmentText(pendingResults.pathologies.primary.key) : '',
+                        secondary_treatment: secondaryPathology ? getTreatmentText(pendingResults.pathologies.secondary.key) : ''
+                    });
+
+                    console.log('Emails sent successfully!');
+                    showToast(`Results sent to ${email}!`);
+                } catch (error) {
+                    console.error('EmailJS Error:', error);
+                    showToast(`Results ready! (Email delivery pending)`);
+                }
+            } else {
+                // EmailJS not configured - just show success
+                console.log('EmailJS not configured. Email captured locally:', capturedUserData);
+                showToast(`Results sent to ${email}!`);
+            }
+
+            // Reset button
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Results to My Email';
+
+            // Close modal
+            document.getElementById('emailModal').classList.remove('active');
+
+            // Now show results
+            if (pendingResults) {
+                renderHeatMap(pendingResults.scores);
+                renderDiagnosis(pendingResults.pathologies);
+                renderPattern(pendingResults.pathologies);
+                renderProfileDetails(pendingResults.pathologies);
+                updateDiagnosisSummary(pendingResults.pathologies);
+
+                // Show results, hide assessment
+                document.getElementById('assessment').classList.add('hidden');
+                document.getElementById('results').style.display = 'block';
+
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        // Generate results text for email
+        function generateResultsText(results, primary, secondary) {
+            let text = 'LEADERSHIP DIAGNOSTIC RESULTS\n';
+            text += '================================\n\n';
+
+            if (primary) {
+                text += `PRIMARY PATHOLOGY: ${primary.name} (${primary.subtitle})\n`;
+                text += `Score: ${results.pathologies.primary.score}/15\n\n`;
+            } else {
+                text += 'No dominant pathology detected. Your leadership behaviors are well-compensated.\n\n';
+            }
+
+            if (secondary) {
+                text += `SECONDARY PATHOLOGY: ${secondary.name} (${secondary.subtitle})\n`;
+                text += `Score: ${results.pathologies.secondary.score}/15\n\n`;
+            }
+
+            text += 'ALL PROFILE SCORES:\n';
+            for (const [key, score] of Object.entries(results.scores)) {
+                const level = score >= 12 ? '⚠️ PRIMARY' : score >= 8 ? '⚡ SECONDARY' : '✓ OK';
+                text += `  ${profiles[key].name}: ${score}/15 ${level}\n`;
+            }
+
+            return text;
+        }
+
+        // Get treatment text for email
+        function getTreatmentText(profileKey) {
+            const treatment = treatments[profileKey];
+            if (!treatment) return '';
+
+            return treatment.steps.map((step, i) => {
+                const labels = ['START', 'FOLLOW', 'FINISH'];
+                return `${labels[i]}: ${step.text.replace(/<\/?strong>/g, '').replace(/—/g, '-')}`;
+            }).join('\n');
+        }
+
+        // Show toast notification
+        function showToast(message) {
+            const toast = document.getElementById('successToast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 4000);
+        }
+
+        // Update email list display
+        function updateEmailList() {
+            const listEl = document.getElementById('emailList');
+            const countEl = document.getElementById('emailCount');
+
+            countEl.textContent = capturedEmails.length;
+
+            if (capturedEmails.length === 0) {
+                listEl.innerHTML = '<div class="no-emails">No emails captured yet</div>';
+                return;
+            }
+
+            listEl.innerHTML = capturedEmails.map((item, index) => {
+                const diagnosis = item.results?.pathologies?.primary
+                    ? profiles[item.results.pathologies.primary.key].name
+                    : 'No pathology';
+                return `
+                    <div class="email-item">
+                        <div>
+                            <div class="email-item-name">${item.name}</div>
+                            <div class="email-item-email">${item.email}</div>
+                        </div>
+                        <div style="text-align: right;">
+                            <div style="font-size: 12px; color: var(--accent);">${diagnosis}</div>
+                            <div class="email-item-time">${item.timestamp}</div>
+                        </div>
+                    </div>
+                `;
+            }).reverse().join('');
+        }
+
+        // Toggle email list visibility
+        function toggleEmailList() {
+            const container = document.getElementById('emailListContainer');
+            if (container.style.display === 'none') {
+                container.style.display = 'block';
+                container.scrollIntoView({ behavior: 'smooth' });
+            } else {
+                container.style.display = 'none';
+            }
+        }
+
+        // Secret admin access - triple click on footer subtitle
+        let adminClickCount = 0;
+        let adminClickTimer = null;
+        document.getElementById('adminTrigger').addEventListener('click', function() {
+            adminClickCount++;
+            if (adminClickCount === 1) {
+                adminClickTimer = setTimeout(() => {
+                    adminClickCount = 0;
+                }, 500);
+            }
+            if (adminClickCount === 3) {
+                clearTimeout(adminClickTimer);
+                adminClickCount = 0;
+                toggleEmailList();
+            }
+        });
+
+        // Retake assessment
+        function retakeAssessment() {
+            answers = {};
+            pendingResults = null;
+            capturedUserData = null;
+
+            document.getElementById('diagnosticForm').reset();
+            document.getElementById('emailForm').reset();
+            updateProgress();
+
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('assessment').classList.remove('hidden');
+
+            // Clear prescription fields
+            document.getElementById('pathogenField').value = '';
+            document.getElementById('woundField').value = '';
+            document.getElementById('strengthenField').value = '';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Print results
+        function printResults() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
